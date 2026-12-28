@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Whispering bulk copy demo (Issue #2641)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <div class="title-block">
+          <h1>Recordings bulk copy</h1>
+          <p class="subtitle">
+            Standalone mock-data demo for
+            <a
+              href="https://github.com/EpicenterHQ/epicenter/issues/2641"
+              target="_blank"
+              rel="noreferrer"
+              >EpicenterHQ/epicenter#2641</a
+            >. Built independently for internship outreach, not an upstream contribution.
+          </p>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Bulk copy workspace">
+        <div class="panel table-panel">
+          <div class="toolbar" role="region" aria-label="Bulk actions">
+            <div class="toolbar-primary">
+              <span class="selection-count" id="selection-count" aria-live="polite"
+                >0 selected</span
+              >
+              <button type="button" class="btn btn-secondary" id="btn-copy-latest">
+                Copy transcripts
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-copy-all">
+                Copy all transcripts
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-clear">
+                Clear selection
+              </button>
+            </div>
+            <label class="sim-toggle" for="simulate-error">
+              <input type="checkbox" id="simulate-error" />
+              <span>Simulate clipboard error</span>
+            </label>
+          </div>
+
+          <div
+            class="status-banner"
+            id="status-banner"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <div class="table-wrap">
+            <table class="recordings-table">
+              <thead>
+                <tr>
+                  <th class="col-check">
+                    <input
+                      type="checkbox"
+                      id="select-all"
+                      aria-label="Select all recordings"
+                    />
+                  </th>
+                  <th class="col-title">Recording</th>
+                  <th class="col-time">Recorded (UTC)</th>
+                  <th class="col-duration">Length</th>
+                  <th class="col-versions">Versions</th>
+                </tr>
+              </thead>
+              <tbody id="recordings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel preview-panel" aria-label="Clipboard output preview">
+          <div class="preview-header">
+            <div>
+              <h2>Output preview</h2>
+              <p class="preview-meta" id="preview-meta">
+                Click a copy button to see the text sent to the clipboard.
+              </p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-select-preview">
+              Select text
+            </button>
+          </div>
+          <textarea
+            id="preview-output"
+            class="preview-output"
+            readonly
+            spellcheck="false"
+            aria-label="Formatted transcript output preview"
+            placeholder="Copied text appears here after you click Copy transcripts or Copy all transcripts."
+          ></textarea>
+          <p class="preview-footnote">
+            Recordings copy in table order, with each recording's transcript versions newest
+            first. Times are shown in UTC so output matches across machines.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="bulk-copy.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
