@@ -1,7 +1,5 @@
 # Whispering Bulk-Copy Standalone Demo
 
-> Independent prototype for internship outreach, not an upstream contribution.
->
 > This folder is a mock-data demo exploring [EpicenterHQ/epicenter#2641](https://github.com/EpicenterHQ/epicenter/issues/2641) (*"feat(whispering): copy all transcripts for selected recordings"*). It is not affiliated with, endorsed by, or submitted to the upstream Epicenter repository.
 
 ## What it does
